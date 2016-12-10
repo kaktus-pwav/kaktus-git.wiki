@@ -15,23 +15,23 @@
 Решение
 Однако не всем подходит выданное системой название. Для того, чтобы изменить имя интерфейса на стандартное “ethX”, необходимо отредактировать grub файл:
 
-vi /etc/default/grub
+**vi /etc/default/grub**
 
-Ищем строку “GRUB_CMDLINE_LINUX” и добавляем следующее: “net.ifnames=0 biosdevname=0»
+Ищем строку “**GRUB_CMDLINE_LINUX**” и добавляем следующее: “**net.ifnames=0 biosdevname=0**»
 
 Строка будет иметь вид вроде этого:
 
-GRUB_CMDLINE_LINUX="rd.lvm.lv=rootvg/usrlv rd.lvm.lv=rootvg/swaplv crashkernel=auto vconsole.keymap=usrd.lvm.lv=rootvg/rootlv vconsole.font=latarcyrheb-sun16 rhgb quiet net.ifnames=0 biosdevname=0"
+**GRUB_CMDLINE_LINUX="rd.lvm.lv=rootvg/usrlv rd.lvm.lv=rootvg/swaplv crashkernel=auto vconsole.keymap=usrd.lvm.lv=rootvg/rootlv vconsole.font=latarcyrheb-sun16 rhgb quiet net.ifnames=0 biosdevname=0"**
 
 Обновим конфигурацию загрузчика grub при помощи команды grub2-mkconfig :
 
-grub2-mkconfig -o /boot/grub2/grub.cfg
+**grub2-mkconfig -o /boot/grub2/grub.cfg**
 Переименуем файл настройки сетевого интерфейса:
 
-mv /etc/sysconfig/network-scripts/ifcfg-enp0s1 /etc/sysconfig/network-scripts/ifcfg-eth0
-Заменим в самом файле имя интерфейса с NAME=enp0s1 на NAME=eth0:
+**mv /etc/sysconfig/network-scripts/ifcfg-enp0s1 /etc/sysconfig/network-scripts/ifcfg-eth0**
+Заменим в самом файле имя интерфейса с **NAME=enp0s1** на **NAME=eth0**:
 
-vi /etc/sysconfig/network-scripts/ifcfg-eth0
+**vi /etc/sysconfig/network-scripts/ifcfg-eth0**
  
-NAME=eth0
+**NAME=eth0**
 Перезагружаем систему.
